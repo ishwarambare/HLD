@@ -230,12 +230,12 @@ Controls *how* the response is packaged for its downstream consumer (human or so
 You **do not** need to craft a perfect prompt on the very first try. LLMs shine in multi-turn refinement inside the same thread:
 
 ```mermaid
-flowchart LR
-    A["Step 1: Basic Prompt<br/>(Raw summary)"] --> B["Step 2: Too vague?<br/>Add Role"]
-    B --> C["Step 3: Wrong layout?<br/>Add Format"]
-    C --> D["Step 4: Too long?<br/>Add Constraints"]
-    D --> E["Step 5: Wrong lingo?<br/>Add Few-Shot Examples"]
-    E --> F["Step 6: Shallow thinking?<br/>Add Chain-of-Thought"]
+flowchart TD
+    S1["Step 1 - Basic Prompt<br/>(Raw summary)"] --> S2["Step 2 - Output too vague<br/>Add Role"]
+    S2 --> S3["Step 3 - Wrong layout<br/>Add Format"]
+    S3 --> S4["Step 4 - Output too long<br/>Add Constraints"]
+    S4 --> S5["Step 5 - Wrong lingo<br/>Add Few-Shot Examples"]
+    S5 --> S6["Step 6 - Shallow thinking<br/>Add Chain-of-Thought"]
 ```
 
 Diagnose *what* is off in the output, apply the matching technique, and refine turn by turn.
