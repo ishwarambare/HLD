@@ -79,13 +79,13 @@ Techniques 1–3 use the same realistic engineering scenario:
 
 ```mermaid
 flowchart LR
-    M["Raw Checkout Monolith\n(4s under peak load)"] --> R["50-min Design Review\n(Target: < 500ms)"]
-    R --> C["Cart Service (Go)\nOwner: Sam (Apr 25)"]
+    M["Raw Checkout Monolith<br/>(4s under peak load)"] --> R["50-min Design Review<br/>(Target: under 500ms)"]
+    R --> C["Cart Service (Go)<br/>Owner: Sam (Apr 25)"]
     R --> P["Payment Service"]
     R --> O["Order Service"]
-    C --> Rev["Code Review\nOwner: Maya"]
-    C --> LT["Load Testing\nOwner: Jatan"]
-    API["API Contracts\nOwner: Reena (Apr 20)"] --> FE["Frontend Work"]
+    C --> Rev["Code Review<br/>Owner: Maya"]
+    C --> LT["Load Testing<br/>Owner: Jatan"]
+    API["API Contracts<br/>Owner: Reena (Apr 20)"] --> FE["Frontend Work"]
 ```
 
 > **Quick Concept Check — Monolith vs Microservices:**  
@@ -231,11 +231,11 @@ You **do not** need to craft a perfect prompt on the very first try. LLMs shine 
 
 ```mermaid
 flowchart LR
-    A["1. Basic Prompt\n(Raw summary)"] --> B["2. Too vague?\nAdd Role"]
-    B --> C["3. Wrong layout?\nAdd Format"]
-    C --> D["4. Too long?\nAdd Constraints"]
-    D --> E["5. Wrong lingo?\nAdd Few-Shot Examples"]
-    E --> F["6. Shallow thinking?\nAdd Chain-of-Thought"]
+    A["Step 1: Basic Prompt<br/>(Raw summary)"] --> B["Step 2: Too vague?<br/>Add Role"]
+    B --> C["Step 3: Wrong layout?<br/>Add Format"]
+    C --> D["Step 4: Too long?<br/>Add Constraints"]
+    D --> E["Step 5: Wrong lingo?<br/>Add Few-Shot Examples"]
+    E --> F["Step 6: Shallow thinking?<br/>Add Chain-of-Thought"]
 ```
 
 Diagnose *what* is off in the output, apply the matching technique, and refine turn by turn.
@@ -361,9 +361,9 @@ Write a prompt for me using RCTFC:
 #### Advanced Workflow: Zero Copy-Paste Coding Loop
 ```mermaid
 flowchart LR
-    U["You discuss a feature"] --> P["Strategy Persona Project\n(e.g., Don Draper + repo access)"]
-    P --> F["Writes detailed prompt\ninto a repo file"]
-    F --> A["Coding Agent in VS Code\nreads file & implements"]
+    U["You discuss a feature"] --> P["Strategy Persona Project<br/>(e.g., Don Draper + repo access)"]
+    P --> F["Writes detailed prompt<br/>into a repo file"]
+    F --> A["Coding Agent in VS Code<br/>reads file and implements"]
 ```
 
 > **Pro Tip:** Build a dedicated **"Prompt Creator" Project** with an RCTFC system prompt that enforces unbiased, structured prompt generation whenever you start a complex task.
